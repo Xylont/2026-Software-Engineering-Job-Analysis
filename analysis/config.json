@@ -1,0 +1,300 @@
+{
+  "_about": "Single source of truth for the pipeline. analyze_jobs.py reads this file; every rule below is copied into output/dashboard_data.json so the dashboard shows exactly what was applied. Patterns are Python regular expressions, matched case-insensitively against one sentence at a time.",
+  "inputs": {
+    "jobs": "../indeed-Jobs-2026/jobs.csv",
+    "companies": "../indeed-Jobs-2026/companies.csv"
+  },
+  "outputDir": "output",
+  "columns": {
+    "id": "jobKey",
+    "title": "title",
+    "company": "company",
+    "companyKey": "companyKey",
+    "description": "description",
+    "occupations": "occupations",
+    "city": "city",
+    "state": "state",
+    "remote": "remote",
+    "datePosted": "datePosted",
+    "jobType": "jobType",
+    "salaryMin": "salaryMin",
+    "salaryMax": "salaryMax",
+    "salaryPeriod": "salaryPeriod",
+    "url": "url",
+    "companySize": "employees"
+  },
+  "cohort": {
+    "label": "Software-engineering postings",
+    "occupationContains": "Software Development",
+    "titleInclude": "engineer|developer|programmer|\\bsde\\b|\\bswe\\b|software|devops|\\bsre\\b|\\bmts\\b|technical staff",
+    "titleExclude": "product manager|business developer|engineering manager|technical manager|trainee|customer success|level designer|statistical programmer|data scientist|prompt developer"
+  },
+  "signalGroups": [
+    {
+      "id": "code",
+      "label": "Code understanding",
+      "signals": [
+        {
+          "name": "Code base",
+          "pattern": "code\\s?-?bases?|monorepos?|(?<!no )existing (code|systems?|services?|applications?|architecture|software|infrastructure)|legacy (code|systems?|applications?|software|stack|services?|infrastructure)"
+        },
+        {
+          "name": "Comprehension",
+          "pattern": "\\b(read|reading|understand|understanding|comprehend|navigat\\w+|ramp(ing)? up|div(e|ing)( deep)?|dig(ging)?|reason(ing)? about)\\b[^.;]{0,50}\\b(code|codebases?|code bases?|systems?|architectures?|stack|infrastructure)\\b|deep (technical )?understanding of[^.;]{0,50}\\b(code|codebases?|code bases?|systems?|architectures?|stack|infrastructure)\\b|unfamiliar (code|systems?|technolog\\w+|stack|domains?)"
+        },
+        {
+          "name": "Code review",
+          "pattern": "code[- ]reviews?|review(ing|s)? (\\w+ ){0,3}(code|pull requests?)|pull requests?|peer reviews?"
+        },
+        {
+          "name": "Maintain / refactor",
+          "pattern": "refactor\\w*|tech(nical)?[- ]debt|maintain(s|ing)? (\\w+[ ,]+){0,5}(code|codebases?|software|applications?|systems?|services?)|maintainable|clean code|code quality|moderniz\\w+"
+        },
+        {
+          "name": "Debugging",
+          "pattern": "debug\\w*|troubleshoot\\w*|root[- ]cause|diagnos\\w+ (\\w+ ){0,3}(issues?|problems?|bugs?|failures?)"
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery",
+      "signals": [
+        {
+          "name": "Ship",
+          "pattern": "\\bship(s|ped|ping)?\\b(?! (address|cost|label|carrier|logistic|fee))"
+        },
+        {
+          "name": "Deploy",
+          "pattern": "(?<!forward )(?<!forward-)\\bdeploy(s|ed|ing|ments?)?\\b|\\brelease(s|d)? (to|into) (prod|production|customers|users)|\\bpush(ing)? to prod"
+        },
+        {
+          "name": "CI/CD",
+          "pattern": "ci\\s?/\\s?cd|ci\\s?&\\s?cd|continuous (integration|delivery|deployment)|(deployment|release|build) (pipelines?|automation)|github actions|jenkins"
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "label": "Speed",
+      "noiseFiltered": true,
+      "signals": [
+        {
+          "name": "Pace culture",
+          "pattern": "fast[- ]?(paced|moving)|mov(e|es|ed|ing) (fast|quickly|rapidly)|velocity|urgency|tight (deadlines?|timelines?)|time[- ]to[- ]market|bias (to|toward|towards|for) (action|shipping)|ship (fast|early|often|daily)|startup speed|high[- ]speed"
+        },
+        {
+          "name": "Quick delivery",
+          "pattern": "(?=.*\\b(ship\\w*|deploy\\w*|deliver\\w*|launch\\w*|releas\\w*|build\\w*|execut\\w*|develop\\w*|implement\\w*|production)\\b).*\\b(quickly|rapidly|rapid|fast|faster|speed|daily|weekly|in (hours|days))\\b(?! (grow|scal|evolv|expand|chang|innovat))"
+        },
+        {
+          "name": "Iteration",
+          "pattern": "\\biterat(e|es|ed|ing|ion|ions|ive|ively)\\b|prototyp\\w+|\\bmvps?\\b|\\b(0|zero)[- ]?(to|→|->)[- ]?(1|one)\\b|short (cycles?|feedback loops?)|tight feedback loops?"
+        }
+      ]
+    }
+  ],
+  "noisePattern": "(rapidly|quickly|fast)[- ](grow|scal|expand)|fastest[- ]growing|sponsorship|equal opportunity|benefits",
+  "maxSentenceLength": 400,
+  "requirements": [
+    {
+      "id": "codeUnderstanding",
+      "label": "Code understanding",
+      "allGroups": [
+        "code"
+      ],
+      "definition": "At least one code-understanding signal appears in the description."
+    },
+    {
+      "id": "fastDeployment",
+      "label": "Fast deployment",
+      "allGroups": [
+        "delivery",
+        "speed"
+      ],
+      "definition": "At least one delivery signal and at least one speed signal appear in the description."
+    }
+  ],
+  "explicitSignals": [
+    "Code base",
+    "Comprehension"
+  ],
+  "skills": [
+    {
+      "name": "Python",
+      "pattern": "\\bpython\\b"
+    },
+    {
+      "name": "TypeScript",
+      "pattern": "\\btypescript\\b"
+    },
+    {
+      "name": "JavaScript",
+      "pattern": "\\bjavascript\\b"
+    },
+    {
+      "name": "React",
+      "pattern": "\\breact(\\.?js)?\\b"
+    },
+    {
+      "name": "Node.js",
+      "pattern": "\\bnode(\\.?js)?\\b"
+    },
+    {
+      "name": "Next.js",
+      "pattern": "\\bnext\\.?js\\b"
+    },
+    {
+      "name": "Go",
+      "pattern": "\\bgolang\\b|\\bgo\\b(?=[,/) ]+(rust|java|python|c\\+\\+|or|and|typescript|kotlin|ruby))"
+    },
+    {
+      "name": "Java",
+      "pattern": "\\bjava\\b"
+    },
+    {
+      "name": "Rust",
+      "pattern": "\\brust\\b"
+    },
+    {
+      "name": "C++",
+      "pattern": "c\\+\\+"
+    },
+    {
+      "name": "Ruby/Rails",
+      "pattern": "\\bruby\\b|\\brails\\b"
+    },
+    {
+      "name": "SQL",
+      "pattern": "\\bsql\\b"
+    },
+    {
+      "name": "PostgreSQL",
+      "pattern": "postgres"
+    },
+    {
+      "name": "AWS",
+      "pattern": "\\baws\\b|amazon web services"
+    },
+    {
+      "name": "GCP",
+      "pattern": "\\bgcp\\b|google cloud"
+    },
+    {
+      "name": "Azure",
+      "pattern": "\\bazure\\b"
+    },
+    {
+      "name": "Kubernetes",
+      "pattern": "kubernetes|\\bk8s\\b"
+    },
+    {
+      "name": "Docker",
+      "pattern": "\\bdocker\\b"
+    },
+    {
+      "name": "Terraform",
+      "pattern": "terraform"
+    },
+    {
+      "name": "GraphQL",
+      "pattern": "graphql"
+    },
+    {
+      "name": "Kafka",
+      "pattern": "\\bkafka\\b"
+    },
+    {
+      "name": "Redis",
+      "pattern": "\\bredis\\b"
+    },
+    {
+      "name": "LLMs / GenAI",
+      "pattern": "\\bllms?\\b|generative ai|gen\\s?ai|large language model"
+    },
+    {
+      "name": "PyTorch",
+      "pattern": "pytorch"
+    },
+    {
+      "name": "Distributed systems",
+      "pattern": "distributed systems?"
+    },
+    {
+      "name": "AI coding tools",
+      "pattern": "\\bcursor\\b|claude code|copilot|\\bcodex\\b|ai[- ]assisted (development|coding|workflows?)|ai coding"
+    },
+    {
+      "name": "Testing",
+      "pattern": "unit tests?|test automation|automated test\\w*|\\btdd\\b|integration tests?"
+    },
+    {
+      "name": "Observability",
+      "pattern": "observability|monitoring|datadog|grafana|prometheus"
+    }
+  ],
+  "roleFamilies": [
+    [
+      "AI / ML",
+      "machine learning|\\bml\\b|\\bai\\b|gen\\s?ai|llm|nlp|deep learning|research engineer|model"
+    ],
+    [
+      "Full stack",
+      "full[- ]?stack"
+    ],
+    [
+      "Backend",
+      "back[- ]?end|\\bapi\\b|java\\b|python"
+    ],
+    [
+      "Frontend / mobile",
+      "front[- ]?end|\\bui\\b|react|ios|android|mobile|design"
+    ],
+    [
+      "Infra / platform",
+      "infra|platform|cloud|devops|sre|reliab|production eng|data eng|security|systems"
+    ],
+    [
+      "Forward deployed",
+      "forward deployed|field|solutions|customer"
+    ],
+    [
+      "Product / founding",
+      "product engineer|founding|growth"
+    ]
+  ],
+  "roleFamilyDefault": "General SWE",
+  "seniority": [
+    [
+      "Founding",
+      "founding"
+    ],
+    [
+      "Staff / lead",
+      "staff|principal|lead\\b|architect|manager|head|director"
+    ],
+    [
+      "Senior",
+      "senior|\\bsr\\b\\.?|\\biii\\b|\\biv\\b"
+    ],
+    [
+      "Junior",
+      "junior|entry|associate|intern|new grad|emerging|\\bi\\b|\\bjr\\b|swe i\\b"
+    ]
+  ],
+  "seniorityDefault": "Mid / unspecified",
+  "salary": {
+    "periodMultipliers": {
+      "YEAR": 1,
+      "HOUR": 2080,
+      "MONTH": 12,
+      "DAY": 260,
+      "WEEK": 52
+    },
+    "maxPlausibleAnnual": 1000000
+  },
+  "evidence": {
+    "sentencesPerRequirement": 2,
+    "maxChars": 220
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "query": "data scientist",
+    "location": "New York, NY",
+    "jobs": 250,
+    "companies": 166
+  },
+  {
+    "query": "software engineer",
+    "location": "San Francisco, CA",
+    "jobs": 250,
+    "companies": 147
+  },
+  {
+    "query": "registered nurse",
+    "location": "Chicago, IL",
+    "jobs": 250,
+    "companies": 107
+  },
+  {
+    "query": "product manager",
+    "location": "Austin, TX",
+    "jobs": 250,
+    "companies": 138
+  }
+]

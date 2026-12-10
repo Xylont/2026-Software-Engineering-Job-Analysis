@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software jobs 2026: code understanding and fast deployment</title>
+<style>
+:root{--fg:#1c1d1f;--muted:#62666d;--bg:#f6f5f2;--panel:#fff;--line:#dedcd6;--accent:#2a6fdb;--grey:#b9bcc3;--track:#e9e7e1}
+@media (prefers-color-scheme:dark){:root{--fg:#ecebe7;--muted:#a3a6ad;--bg:#18191b;--panel:#222326;--line:#36383d;--accent:#6ea4f4;--grey:#5d6169;--track:#2e3034}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.sj{max-width:1180px;margin:0 auto;padding:28px 20px 60px;display:flex;flex-direction:column;gap:20px}
+h1{font:400 30px/1.2 Georgia,"Times New Roman",serif;margin:0}
+.lead{font-size:18px;margin:10px 0 0}
+.note{color:var(--muted);font-size:13px;margin:6px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,button,input[type=search]{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg)}
+button{cursor:pointer}
+input[type=search]{flex:1 1 200px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.small{font-size:13px;color:var(--muted)}
+.big{font:400 30px/1.2 Georgia,serif;font-variant-numeric:tabular-nums;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+h2{font-size:15px;font-weight:600;margin:0}
+.sub{font-size:13px;color:var(--muted);margin:4px 0 14px}
+.chart{position:relative;font-size:13px;min-height:100px}
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:minmax(90px,34%) 1fr minmax(70px,auto);gap:8px;align-items:center;border-radius:5px;padding:2px 4px}
+.pick{cursor:pointer}.pick:hover,.on{background:var(--bg)}.on .lab{font-weight:600}
+.lab{overflow-wrap:anywhere}
+.track{position:relative;height:14px}
+.bar{height:100%;border-radius:3px;min-width:2px}
+.line{margin:0 7px}
+.line::before{content:"";position:absolute;left:-7px;right:-7px;top:6px;height:2px;background:var(--track)}
+.link{position:absolute;top:5px;height:4px;background:var(--grey);opacity:.6}
+.dot{position:absolute;top:1px;width:12px;height:12px;border-radius:50%;transform:translateX(-50%)}
+.range{position:absolute;top:2px;height:10px;border-radius:3px;opacity:.8}
+.med{position:absolute;top:-2px;width:3px;height:18px;background:var(--fg);transform:translateX(-50%)}
+.val{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted);white-space:nowrap}
+.group{font-weight:600;color:var(--muted);margin-top:6px}
+.axis{display:flex;justify-content:space-between;color:var(--muted)}
+.tip{position:absolute;z-index:2;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);border-radius:8px;padding:6px 10px;max-width:250px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--grey)}.sw.a{background:var(--accent)}
+.job{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.job h3{font-size:15px;margin:0}.job a{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.quote{font-size:13px;margin:4px 0;padding-left:10px;border-left:2px solid var(--line)}
+.check{font-size:13px;display:flex;gap:6px;align-items:center}
+details{font-size:13px;color:var(--muted)}details li{margin:4px 0}code{font:12px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}#lineage-body p{margin:4px 0}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="sj" id="load" hidden>
+<h1>Software jobs 2026: code understanding and fast deployment</h1>
+<div class="card">
+<h2>The dashboard could not read its data file</h2>
+<p>This page holds no data of its own. It loads <code>analysis/output/dashboard_data.json</code>, which <code>analysis/analyze_jobs.py</code> writes. Browsers block that read when the page is opened straight from disk.</p>
+<p><b>Either</b> run <code>python serve_dashboard.py</code> (or double-click <code>open_dashboard.bat</code>) in this folder, <b>or</b> choose the JSON file here:</p>
+<p><input type="file" id="file" accept=".json,application/json"></p>
+<p class="small" id="load-error"></p>
+</div>
+</div>
+<div class="sj" id="app" hidden>
+<header>
+<h1>Software jobs 2026: code understanding and fast deployment</h1>
+<p class="lead"><b data-k="both"></b> of <b data-k="postings"></b> software-engineering postings in view (<b data-k="bothPct" data-f="pct"></b>) ask for both an understanding of existing code and fast deployment. Median listed pay for these roles is <b data-k="medianBoth" data-f="usd"></b>, against <b data-k="medianRest" data-f="usd"></b> for the other postings.</p>
+<p class="note">Source: Indeed 2026 sample, software-engineering postings mostly from San Francisco and New York searches, posted mainly February to June 2026. Classification is by keyword patterns in the job description, so read shares as indicative. <span id="prov-short"></span></p>
+</header>
+<div class="filters">
+<select data-p="role" aria-label="Role family"><option value="">All role families</option></select>
+<select data-p="level" aria-label="Seniority"><option value="">All seniority levels</option></select>
+<select data-p="mode" aria-label="Work mode"><option value="">All work modes</option></select>
+<button type="button" id="reset">Reset filters</button>
+</div>
+<section class="tiles">
+<div class="card"><div class="small">Software postings in view</div><div class="big" data-k="postings"></div><div class="small">after the filters above</div></div>
+<div class="card"><div class="small">Ask for code understanding</div><div class="big" data-k="codePct" data-f="pct"></div><div class="small"><span data-k="code"></span> postings</div></div>
+<div class="card"><div class="small">Ask for fast deployment</div><div class="big" data-k="fastPct" data-f="pct"></div><div class="small"><span data-k="fast"></span> postings</div></div>
+<div class="card"><div class="small">Ask for both</div><div class="big" data-k="bothPct" data-f="pct"></div><div class="small"><span data-k="both"></span> postings, <span data-k="explicit"></span> naming an existing code base or system outright</div></div>
+<div class="card"><div class="small">Median listed pay, both</div><div class="big" data-k="medianBoth" data-f="usd"></div><div class="small">annualised midpoint, from <span data-k="paidBoth"></span> postings that list pay</div></div>
+</section>
+<div class="grid">
+<section class="card"><h2>How the two requirements overlap</h2><p class="sub">Postings in view, by which requirement the description asks for</p><div class="chart" id="c-overlap"></div></section>
+<section class="card"><h2>Share asking for both, by role family</h2><p class="sub">Click a row to filter the whole page to that role</p><div class="chart" id="c-role"></div></section>
+<section class="card"><h2>Share asking for both, by seniority</h2><p class="sub">Seniority read from the job title. Click a row to filter</p><div class="chart" id="c-level"></div></section>
+<section class="card"><h2>Which wording appears most</h2><p class="sub">Share of postings whose description contains each signal</p><div class="legend"><span><i class="sw a"></i>Postings asking for both</span><span><i class="sw"></i>All postings in view</span></div><div class="chart" id="c-signals"></div></section>
+<section class="card"><h2>Skills that set these roles apart</h2><p class="sub">The twelve skills with the widest gap in mention rate</p><div class="legend"><span><i class="sw a"></i>Postings asking for both</span><span><i class="sw"></i>Other postings in view</span></div><div class="chart" id="c-skills"></div></section>
+<section class="card"><h2>Listed pay by requirement</h2><p class="sub">Middle half of annualised pay midpoints, with the median marked. Only postings that list pay</p><div class="chart" id="c-pay"></div></section>
+</div>
+<section class="card">
+<h2>Postings asking for both</h2>
+<p class="sub">Showing <span id="shown"></span> matching postings, with the sentences that triggered each match</p>
+<div class="filters">
+<input type="search" id="q" placeholder="Search title, company, skill or wording" aria-label="Search matching postings">
+<select id="sort" aria-label="Sort postings"><option value="match">Strongest match first</option><option value="pay">Highest pay first</option><option value="new">Newest first</option></select>
+<label class="check"><input type="checkbox" id="strict">Only postings naming an existing code base or system</label>
+</div>
+<div id="list"></div>
+<p><button type="button" id="more">Show more postings</button></p>
+</section>
+<section class="card" id="lineage">
+<h2>Data lineage</h2>
+<p class="sub">Read from the data file itself: what went in, which rules were applied, and whether this page reproduces the pipeline's own counts</p>
+<div class="small" id="lineage-body"></div>
+</section>
+<details>
+<summary>Rules applied by the pipeline (from config.json, as recorded in the data file)</summary>
+<div id="rules"></div>
+<p>Matching is by pattern, one sentence at a time. It can miss unusual phrasing and can count a passing mention. Pay is the midpoint of the listed range, annualised with the multipliers above; postings without listed pay are left out of pay figures.</p>
+</details>
+</div>
+<script>
+const DATA_URL = 'analysis/output/dashboard_data.json';
+let JOBS = [], META = {}, SUMMARY = {}, REQ = [], SEG = [], SIG = [];
+const S = {role: '', level: '', mode: '', q: '', sort: 'match', strict: false, shown: 12};
+const DIM = {role: 'roleFamily', level: 'seniority', mode: 'workMode'};
+const $ = (s) => document.querySelector(s);
+const f0 = (v) => Math.round(v).toLocaleString('en-US');
+const usd = (v) => (v == null || isNaN(v) ? '—' : '$' + f0(v / 1000) + 'K');
+const L = (s) => (s ? String(s).split(' | ') : []);
+const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
+const view = (skip) => JOBS.filter((r) => Object.keys(DIM).every((k) => k === skip || !S[k] || r[DIM[k]] === S[k]));
+const pay = (rows) => rows.map((r) => r.salaryMidAnnual).filter((v) => v != null).sort((a, b) => a - b);
+const quant = (a, p) => { if (!a.length) return null; const i = (a.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return a[lo] + (a[hi] - a[lo]) * (i - lo); };
+const share = (rows, col) => { const m = new Map(); rows.forEach((r) => { if (!m.has(r[col])) m.set(r[col], []); m.get(r[col]).push(r); }); return Array.from(m, ([key, g]) => { const both = g.filter((r) => r.target).length; return {key, postings: g.length, both, bothPct: pct(both, g.length)}; }).sort((a, b) => b.postings - a.postings); };
+const el = (parent, tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; parent.appendChild(n); return n; };
+
+function start(box) { box.replaceChildren(); const t = el(box, 'div', 'tip'); t.hidden = true; return t; }
+function hover(row, box, tip, lines) {
+  row.addEventListener('pointermove', (ev) => {
+    tip.replaceChildren(); lines.forEach((s) => el(tip, 'div', null, s)); tip.hidden = false;
+    const b = box.getBoundingClientRect();
+    tip.style.left = Math.max(0, Math.min(ev.clientX - b.left + 12, b.width - tip.offsetWidth - 4)) + 'px';
+    tip.style.top = ev.clientY - b.top + 16 + 'px';
+  });
+  row.addEventListener('pointerleave', () => { tip.hidden = true; });
+}
+function empty(box, rows) { if (rows.length) return false; box.textContent = 'No postings match these filters.'; return true; }
+function bars(box, rows, o) {
+  if (empty(box, rows)) return;
+  const tip = start(box), wrap = el(box, 'div', 'rows');
+  const max = o.max || Math.max(1, ...rows.map(o.value));
+  rows.forEach((r) => {
+    const row = el(wrap, 'div', 'row' + (o.pick ? ' pick' : '') + (o.on && o.on(r) ? ' on' : ''));
+    el(row, 'div', 'lab', o.label(r));
+    const bar = el(el(row, 'div', 'track'), 'div', 'bar');
+    bar.style.width = (100 * o.value(r)) / max + '%'; bar.style.background = o.color ? o.color(r) : 'var(--accent)';
+    el(row, 'div', 'val', o.text(r));
+    if (o.pick) { row.tabIndex = 0; row.setAttribute('role', 'button'); row.onclick = () => o.pick(r); row.onkeydown = (e) => { if (e.key === 'Enter') o.pick(r); }; }
+    hover(row, box, tip, o.tip(r));
+  });
+}
+function dots(box, rows, o) {
+  if (empty(box, rows)) return;
+  const tip = start(box), wrap = el(box, 'div', 'rows');
+  const max = Math.max(10, ...rows.map((r) => Math.max(o.a(r), o.b(r))));
+  let g = null;
+  rows.forEach((r) => {
+    if (o.group && o.group(r) !== g) { g = o.group(r); el(wrap, 'div', 'group', g); }
+    const row = el(wrap, 'div', 'row');
+    el(row, 'div', 'lab', o.label(r));
+    const tr = el(row, 'div', 'track line'), a = (100 * o.a(r)) / max, b = (100 * o.b(r)) / max;
+    const link = el(tr, 'div', 'link'); link.style.left = Math.min(a, b) + '%'; link.style.width = Math.abs(a - b) + '%';
+    const da = el(tr, 'div', 'dot'); da.style.left = a + '%'; da.style.background = 'var(--grey)';
+    const db = el(tr, 'div', 'dot'); db.style.left = b + '%'; db.style.background = 'var(--accent)';
+    el(row, 'div', 'val', o.b(r) + '% vs ' + o.a(r) + '%');
+    hover(row, box, tip, o.tip(r));
+  });
+}
+const segColor = (r) => (r.segment === SEG[0] ? 'var(--accent)' : 'var(--grey)');
+const toggle = (name, value) => { S[name] = S[name] === value ? '' : value; S.shown = 12; render(); };
+
+function render() {
+  const v = view(), both = v.filter((r) => r.target), rest = v.filter((r) => !r.target);
+  const pb = pay(both), pr = pay(rest);
+  const code = v.filter((r) => r[REQ[0].id]).length, fast = v.filter((r) => r[REQ[1].id]).length;
+  const K = {postings: v.length, code, codePct: pct(code, v.length), fast, fastPct: pct(fast, v.length), both: both.length, bothPct: pct(both.length, v.length), explicit: both.filter((r) => r.strongMatch).length, medianBoth: quant(pb, 0.5), medianRest: quant(pr, 0.5), paidBoth: pb.length};
+  document.querySelectorAll('[data-k]').forEach((n) => { const x = K[n.dataset.k]; n.textContent = x == null ? '—' : n.dataset.f === 'usd' ? usd(x) : n.dataset.f === 'pct' ? x + '%' : f0(x); });
+  document.querySelectorAll('[data-p]').forEach((n) => { n.value = S[n.dataset.p]; });
+
+  bars($('#c-overlap'), v.length ? SEG.map((s) => { const n = v.filter((r) => r.segment === s).length; return {segment: s, postings: n, pct: pct(n, v.length)}; }) : [], {label: (r) => r.segment, value: (r) => r.postings, text: (r) => f0(r.postings) + ' · ' + r.pct + '%', color: segColor, tip: (r) => [r.segment, f0(r.postings) + ' postings', r.pct + '% of postings in view']});
+  const shareChart = (id, name, col) => bars($(id), share(view(name), col), {max: 100, label: (r) => r.key, value: (r) => r.bothPct, text: (r) => r.bothPct + '% · ' + r.both + ' of ' + r.postings, on: (r) => S[name] === r.key, pick: (r) => toggle(name, r.key), tip: (r) => [r.key, r.both + ' of ' + r.postings + ' postings ask for both', r.bothPct + '%', 'Click to filter the page']});
+  shareChart('#c-role', 'role', 'roleFamily');
+  shareChart('#c-level', 'level', 'seniority');
+
+  const sig = [];
+  if (v.length) SIG.forEach(([group, col, names]) => names.forEach((s) => { const has = (r) => L(r[col]).includes(s); sig.push({group, signal: s, allPct: pct(v.filter(has).length, v.length), bothPct: pct(both.filter(has).length, both.length)}); }));
+  dots($('#c-signals'), sig, {group: (r) => r.group, label: (r) => r.signal, a: (r) => r.allPct, b: (r) => r.bothPct, tip: (r) => [r.group + ': ' + r.signal, r.bothPct + '% of postings asking for both', r.allPct + '% of all postings in view']});
+
+  const skills = both.length ? Array.from(new Set(v.flatMap((r) => L(r.skills)))).map((s) => { const has = (r) => L(r.skills).includes(s); const a = pct(both.filter(has).length, both.length), b = pct(rest.filter(has).length, rest.length); return {skill: s, bothPct: a, restPct: b, gap: a - b}; }).sort((x, y) => y.gap - x.gap).slice(0, 12) : [];
+  dots($('#c-skills'), skills, {label: (r) => r.skill, a: (r) => r.restPct, b: (r) => r.bothPct, tip: (r) => [r.skill, r.bothPct + '% of postings asking for both', r.restPct + '% of other postings', (r.gap >= 0 ? '+' : '') + r.gap + ' points']});
+
+  const sal = SEG.map((s) => { const p = pay(v.filter((r) => r.segment === s)); return {segment: s, withPay: p.length, p25: quant(p, 0.25), median: quant(p, 0.5), p75: quant(p, 0.75)}; }).filter((r) => r.withPay);
+  const pbox = $('#c-pay');
+  if (!empty(pbox, sal)) {
+    const tip = start(pbox), wrap = el(pbox, 'div', 'rows');
+    const lo = Math.floor(Math.min(...sal.map((r) => r.p25)) / 20000) * 20000, hi = Math.ceil(Math.max(...sal.map((r) => r.p75)) / 20000) * 20000;
+    const pos = (x) => (hi > lo ? (100 * (x - lo)) / (hi - lo) : 50);
+    sal.forEach((r) => {
+      const row = el(wrap, 'div', 'row'); el(row, 'div', 'lab', r.segment);
+      const tr = el(row, 'div', 'track line');
+      const rg = el(tr, 'div', 'range'); rg.style.left = pos(r.p25) + '%'; rg.style.width = Math.max(1, pos(r.p75) - pos(r.p25)) + '%'; rg.style.background = segColor(r);
+      el(tr, 'div', 'med').style.left = pos(r.median) + '%';
+      el(row, 'div', 'val', usd(r.median) + ' · n=' + r.withPay);
+      hover(row, pbox, tip, [r.segment, 'Median ' + usd(r.median), 'Middle half ' + usd(r.p25) + ' to ' + usd(r.p75), r.withPay + ' postings list pay']);
+    });
+    const ax = el(wrap, 'div', 'row'); el(ax, 'div'); const ends = el(ax, 'div', 'axis'); el(ends, 'span', null, usd(lo)); el(ends, 'span', null, usd(hi)); el(ax, 'div');
+  }
+
+  const q = S.q.toLowerCase();
+  const key = S.sort === 'pay' ? (r) => r.salaryMidAnnual || 0 : S.sort === 'new' ? (r) => r.datePosted || '' : (r) => r.matchScore || 0;
+  const cmp = (a, b) => (a < b ? 1 : a > b ? -1 : 0);
+  const m = both.filter((r) => (!S.strict || r.strongMatch) && (!q || [r.title, r.company, r.skills].concat(REQ.map((x) => r[x.id + 'Evidence'])).join(' ').toLowerCase().includes(q))).sort((a, b) => cmp(key(a), key(b)) || cmp(a.salaryMidAnnual || 0, b.salaryMidAnnual || 0));
+  $('#shown').textContent = f0(Math.min(S.shown, m.length)) + ' of ' + f0(m.length);
+  $('#more').hidden = m.length <= S.shown;
+  const list = $('#list'); list.replaceChildren();
+  if (!m.length) list.textContent = 'No postings match these filters.';
+  m.slice(0, S.shown).forEach((r) => {
+    const card = el(list, 'article', 'job'), h = el(card, 'h3');
+    if (String(r.url || '').indexOf('https://') === 0) { const a = el(h, 'a', null, r.title); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; } else h.textContent = r.title;
+    const range = r.salaryMinAnnual && r.salaryMaxAnnual && r.salaryMinAnnual !== r.salaryMaxAnnual ? usd(r.salaryMinAnnual) + ' to ' + usd(r.salaryMaxAnnual) : r.salaryMidAnnual ? usd(r.salaryMidAnnual) : 'Pay not listed';
+    const when = r.datePosted ? new Date(r.datePosted + 'T00:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'}) : null;
+    el(card, 'p', 'small', [r.company, r.city, r.roleFamily, r.seniority, r.workMode, range, when ? 'Posted ' + when : null].filter(Boolean).join(' · '));
+    const chips = el(card, 'div', 'chips');
+    SIG.flatMap((g) => L(r[g[1]])).forEach((s) => el(chips, 'span', 'chip', s));
+    REQ.map((x) => [x.label + ': ', r[x.id + 'Evidence']]).forEach(([lab, text]) => { const first = String(text || '').split(META.evidenceSeparator)[0]; if (!first) return; const p = el(card, 'p', 'quote'); el(p, 'b', null, lab); el(p, 'span', null, first); });
+  });
+}
+
+function lineage(how) {
+  const box = $('#lineage-body'); box.replaceChildren();
+  const p = META.pipeline, short = (h) => String(h).slice(0, 12);
+  const line = (t) => el(box, 'p', null, t);
+  line('Data file: ' + DATA_URL + ', ' + how + '. Generated ' + META.generated + ' by ' + p.script + ' (sha256 ' + short(p.scriptSha256) + ') with ' + p.config + ' (sha256 ' + short(p.configSha256) + ').');
+  META.inputs.forEach((i) => line('Input: ' + i.file + ', ' + f0(i.rows) + ' rows, sha256 ' + short(i.sha256) + '.'));
+  const f = SUMMARY.funnel;
+  line('Selection: ' + f0(f.rawPostings) + ' raw postings, ' + f0(f.cohort) + ' in the cohort, ' + f0(f[REQ[0].id]) + ' meet ' + REQ[0].label.toLowerCase() + ', ' + f0(f[REQ[1].id]) + ' meet ' + REQ[1].label.toLowerCase() + ', ' + f0(f.target) + ' meet both.');
+  const mine = {cohort: JOBS.length, target: JOBS.filter((r) => r.target).length, strongMatch: JOBS.filter((r) => r.strongMatch).length};
+  REQ.forEach((x) => { mine[x.id] = JOBS.filter((r) => r[x.id]).length; });
+  const bad = Object.keys(mine).filter((k) => mine[k] !== f[k]);
+  line(bad.length ? 'Check FAILED: this page recomputed different counts from the records for ' + bad.join(', ') + '. The data file is inconsistent; rerun analyze_jobs.py.' : 'Check passed: the counts this page recomputes from the ' + f0(JOBS.length) + ' records match the pipeline summary for all ' + Object.keys(mine).length + ' figures.');
+  $('#prov-short').textContent = 'Data generated ' + META.generated.slice(0, 10) + '; lineage at the foot of the page.';
+  const rules = $('#rules'); rules.replaceChildren();
+  const c = META.cohort, ul = el(rules, 'ul');
+  const rule = (label, pattern) => { const li = el(ul, 'li', null, label + ' '); if (pattern) el(li, 'code', null, pattern); };
+  rule('Cohort, ' + c.label + ': occupation contains "' + (c.occupationContains || '') + '" or title matches', c.titleInclude);
+  if (c.titleExclude) rule('Cohort, titles left out:', c.titleExclude);
+  REQ.forEach((x) => rule('Requirement, ' + x.label + ': ' + x.definition + ' Groups: ' + x.allGroups.join(' + ') + '.'));
+  META.signalGroups.forEach((g) => g.signals.forEach((sg) => rule(g.label + ' signal, ' + sg.name + ':', sg.pattern)));
+  if (META.noisePattern) rule('Sentences ignored for speed signals:', META.noisePattern);
+  rule('Pay: period multipliers ' + JSON.stringify(META.salary.periodMultipliers) + '; midpoints above ' + usd(META.salary.maxPlausibleAnnual) + ' dropped.');
+}
+let wired = false;
+function boot(data, how) {
+  if (!data || !data.meta || !Array.isArray(data.jobs)) throw new Error('not a dashboard_data.json file');
+  META = data.meta; SUMMARY = data.summary; JOBS = data.jobs; REQ = META.requirements; SEG = META.segments;
+  SIG = META.signalGroups.map((g) => [g.label, g.id + 'Signals', g.signals.map((x) => x.name)]);
+  Object.keys(DIM).forEach((k) => { const sel = document.querySelector('[data-p="' + k + '"]'); sel.length = 1; share(JOBS, DIM[k]).forEach((r) => sel.add(new Option(r.key))); sel.onchange = () => { S[k] = sel.value; S.shown = 12; render(); }; });
+  if (!wired) {
+    wired = true;
+    $('#reset').onclick = () => { S.role = S.level = S.mode = ''; S.shown = 12; render(); };
+    $('#q').oninput = (e) => { S.q = e.target.value; S.shown = 12; render(); };
+    $('#sort').onchange = (e) => { S.sort = e.target.value; render(); };
+    $('#strict').onchange = (e) => { S.strict = e.target.checked; S.shown = 12; render(); };
+    $('#more').onclick = () => { S.shown += 12; render(); };
+  }
+  $('#load').hidden = true; $('#app').hidden = false;
+  render(); lineage(how);
+}
+function fail(msg) { $('#app').hidden = true; $('#load').hidden = false; $('#load-error').textContent = msg; }
+fetch(DATA_URL, {cache: 'no-store'}).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((d) => boot(d, 'fetched when the page opened')).catch((e) => fail('Automatic load failed (' + e.message + ').'));
+$('#file').onchange = (e) => { const f = e.target.files[0]; if (!f) return; f.text().then((t) => boot(JSON.parse(t), 'chosen by hand (' + f.name + ')')).catch((err) => fail('That file could not be used: ' + err.message)); };
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "title": "Indeed Jobs 2026: Salaries + Company Data",
+  "id": "KAGGLE_USERNAME/indeed-jobs-2026-salaries-company-data",
+  "subtitle": "1,000 US Indeed job postings + 536 company profiles, joinable by companyKey",
+  "description": "1,000 real Indeed job postings (2026) across data science, software engineering, nursing, and product roles in major US cities (New York, San Francisco, Chicago, Austin) \u2014 each with parsed salary ranges, full job descriptions, location/geo, employment type, remote flag, and Indeed's occupation taxonomy.\n\nPlus 536 unique company profiles (firmographics): rating, review count, industry, employee size, revenue band, CEO, founded year, website, and socials \u2014 joinable to any job via `companyKey`. Files in CSV and JSONL.\n\nUse for salary benchmarking, labor-market analysis, recruiting/sourcing models, NLP on job descriptions, and company enrichment.\n\nCollected with the Indeed Jobs Scraper on Apify (https://apify.com/factden/indeed-jobs-scraper?fpr=factden) \u2014 run it for fresh, larger, or filtered data across 60+ countries with a native salary-range filter and free company profiles. Public data for research/evaluation; contains personal data (e.g. executive names) \u2014 use responsibly under GDPR/CCPA.",
+  "licenses": [
+    {
+      "name": "other"
+    }
+  ],
+  "keywords": [
+    "jobs and career",
+    "business",
+    "employment",
+    "salaries",
+    "labor economics",
+    "internet",
+    "data analytics"
+  ]
+}
